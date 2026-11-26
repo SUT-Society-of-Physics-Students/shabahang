@@ -1,0 +1,11 @@
+---
+import { interviews } from '../data/interviews';
+import Icon from './Icon.astro';
+const { id, professor, field } = Astro.props;
+const video = interviews[id];
+---
+<section class="interview" id={id}>
+  <div class="field-top"><Icon name="video" /><span class="status">{video ? 'آمادهٔ تماشا' : 'به‌زودی'}</span></div>
+  <h2>گفت‌وگو با {professor}</h2><p>{field}</p>
+  {video ? <><iframe class="player" src={video.embedUrl} title={`گفت‌وگو با ${professor}`} loading="lazy" allowfullscreen></iframe><a class="text-link" href={video.watchUrl}>تماشا در آپارات <Icon name="arrow-up-left" size={16} /></a></> : <p class="muted">ویدئو پس از انتشار در آپارات از همین بخش قابل تماشا خواهد بود.</p>}
+</section>

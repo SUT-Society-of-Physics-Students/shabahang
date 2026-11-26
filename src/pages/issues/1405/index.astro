@@ -1,0 +1,11 @@
+﻿---
+import Layout from '../../../layouts/Layout.astro';
+import IssueHero from '../../../components/IssueHero.astro';
+import FieldList from '../../../components/FieldList.astro';
+import { url } from '../../../lib/site';
+---
+<Layout title="ویژه‌نامهٔ ورودی‌های ۱۴۰۵" section="issues">
+  <IssueHero detail />
+  <section class="shell block" id="gradients"><p class="eyebrow">✦ ویژه‌نامهٔ ورودی‌ها</p><div class="section-head"><div><h2>گرایش به کدام سو؟</h2><p>از جهان ذرات تا پهنهٔ کیهان.</p></div></div><FieldList /></section>
+  <section class="shell block promos" aria-label="بخش‌های ویژه‌نامه"><a href={url('interviews/')}><h2>گفت‌وگوها</h2><p>آشنایی با مسیرهای پژوهشی از زبان استادان</p><span>فهرست گفت‌وگوها ←</span></a><a href={url('campus/')}><h2>دانشکده‌شناسی</h2><p>پشت در آزمایشگاه‌های دانشکدهٔ فیزیک</p><span>شناخت آزمایشگاه‌ها ←</span></a></section>
+</Layout>

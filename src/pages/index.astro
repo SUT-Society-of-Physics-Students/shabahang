@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import IssueHero from '../components/IssueHero.astro';
+import FieldList from '../components/FieldList.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/site';
+---
+<Layout section="home">
+  <IssueHero />
+  <section class="shell block" id="gradients">
+    <p class="eyebrow"><span>✦</span> نقشهٔ ورود به فیزیک</p>
+    <div class="section-head"><div><h2>گرایش به کدام سو؟</h2><p>هشت مسیر برای کشف پرسش‌هایی که فیزیک‌دان‌ها دنبال می‌کنند.</p></div><a class="text-link" href={url('fields/')}>همهٔ گرایش‌ها <Icon name="arrow-left" size={18} /></a></div>
+    <FieldList />
+  </section>
+  <section class="shell block promos" aria-label="بخش‌های ویژه‌نامه">
+    <a href={url('interviews/')}><Icon name="video" size={26} /><h2>گفت‌وگو با استادان</h2><p>هشت گفت‌وگو برای آشنایی با مسیرهای پژوهشی دانشکده</p><span>دیدن فهرست گفت‌وگوها <Icon name="arrow-left" size={16} /></span></a>
+    <a href={url('campus/')}><Icon name="flask-conical" size={26} /><h2>دانشکده را بشناسید</h2><p>از کتابخانه تا پشت در آزمایشگاه‌های دانشکدهٔ فیزیک</p><span>آشنایی با دانشکده <Icon name="arrow-left" size={16} /></span></a>
+  </section>
+</Layout>

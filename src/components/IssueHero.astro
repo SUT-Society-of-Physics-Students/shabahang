@@ -1,0 +1,21 @@
+---
+import { url, pdf, issue } from '../lib/site';
+import Icon from './Icon.astro';
+const { detail = false } = Astro.props;
+---
+<section class="hero night">
+  <div class="hero-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>✦</span> پروندهٔ ویژه <span class="sep"></span> {issue}</p>
+      <h1>به جهان شگفت‌انگیز<br /> <em>فیزیک</em> خوش آمدید</h1>
+      <p class="hero-lede">ویژه‌نامهٔ ورودی‌های دانشکدهٔ فیزیک شریف؛ از نخستین پرسش‌های علمی تا آشنایی با گرایش‌ها، استادان و آزمایشگاه‌ها.</p>
+      <div class="actions"><a class="button solid" href={detail ? '#gradients' : url('issues/1405/')}>{detail ? 'خواندن ویژه‌نامه' : 'ورود به ویژه‌نامه'} <Icon name="arrow-left" size={19} /></a><a class="button outline" href={pdf} download><Icon name="download" size={18} /> دریافت نسخهٔ PDF</a></div>
+      <p class="hero-credit">به کوشش <strong>شباهنگ</strong> و <strong>تکانه</strong></p>
+    </div>
+    <figure class="cover-feature">
+      <div class="cover-wrap"><img src={url('media/cover.webp')} alt="جلد ویژه‌نامهٔ ورودی‌های جدید دانشکدهٔ فیزیک با تصویرسازی آسمان شب و ابزارهای نجومی" width="934" height="1258" fetchpriority="high" /></div>
+      <figcaption><span>جلد ویژه‌نامه</span><span>{issue}</span></figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+﻿---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { issue, pdf, url } from '../../lib/site';
+---
+<Layout title="آرشیو شماره‌ها" section="issues">
+  <section class="shell block"><p class="eyebrow">✦ آرشیو شباهنگ</p><h1>شماره‌ها</h1><div class="archive-entry"><img src={url('media/cover.webp')} width="934" height="1258" alt="جلد ویژه‌نامهٔ ورودی‌های جدید" /><div><p class="eyebrow">{issue} · شباهنگ و تکانه</p><h2>ویژه‌نامهٔ ورودی‌های جدید دانشکدهٔ فیزیک</h2><p>راهنمای آشنایی با دانشکده، گرایش‌ها و پژوهش‌های فیزیک در شریف.</p><div class="actions"><a class="button solid" href={url('issues/1405/')}>ورود به ویژه‌نامه <Icon name="arrow-left" size={18} /></a><a class="button outline" href={pdf} download>دریافت نسخهٔ PDF</a></div></div></div></section>
+</Layout>

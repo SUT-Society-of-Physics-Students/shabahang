@@ -1,0 +1,29 @@
+# Dependencies and generated Astro output
+/node_modules/
+/dist/
+/.astro/
+*.tsbuildinfo
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Editorial source files; only reviewed web assets belong in public/media/.
+# Already-tracked files must be removed from the Git index separately (see README).
+/مطالب/
+/logo-white.png
+
+# Keep only the two licensed webfont weights used by the site.
+/webfonts/*
+!/webfonts/woff2/
+/webfonts/woff2/*
+!/webfonts/woff2/YekanBakh-Regular.woff2
+!/webfonts/woff2/YekanBakh-Bold.woff2

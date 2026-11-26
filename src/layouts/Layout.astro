@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/vazirmatn';
+import '@fontsource/noto-naskh-arabic/arabic-700.css';
+import '../styles/yekan-bakh.css';
+import '../styles/site.css';
+import { url } from '../lib/site';
+const { title, description = 'نشریهٔ دانشجویی فیزیک؛ از ویژه‌نامهٔ ورودی‌ها و گرایش‌های فیزیک تا گفت‌وگو با استادان.', section } = Astro.props;
+const nav = [['خانه','', 'home'],['شماره‌ها','issues/','issues'],['گرایش‌ها','fields/','fields'],['گفت‌وگوها','interviews/','interviews'],['دربارهٔ نشریه','about/','about']];
+---
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="paper">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#101d2a" />
+  <link rel="icon" type="image/png" href={url('media/logo.png')} />
+  <title>{title ? `${title} | شباهنگ` : 'شباهنگ | نشریهٔ دانشجویی فیزیک'}</title>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <div class="reading-progress" aria-hidden="true" hidden></div>
+  <header class="mast night">
+    <div class="shell mast-row">
+      <a class="wordmark" href={url()} aria-label="شباهنگ، خانه"><img src={url('media/logo.png')} alt="شباهنگ" /><span>نشریهٔ دانشجویی فیزیک</span></a>
+      <nav aria-label="منوی اصلی">
+        {nav.map(([label, path, key]) => <a href={url(path)} aria-current={key===section ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="footer night">
+    <div class="shell footer-row">
+      <div><a href={url()} class="footer-name">شباهنگ</a><p>نشریهٔ دانشجویی دانشکدهٔ فیزیک دانشگاه صنعتی شریف</p></div>
+      <nav aria-label="پاورقی"><a href={url('issues/')}>آرشیو شماره‌ها</a><a href={url('about/')}>درباره و همکاری</a></nav>
+    </div>
+  </footer>
+  <script>
+    import '../lib/site-motion';
+  </script>
+</body>
+</html>

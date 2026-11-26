@@ -1,0 +1,7 @@
+﻿---
+import Layout from '../../layouts/Layout.astro';
+import Interview from '../../components/Interview.astro';
+import { fields } from '../../lib/site';
+const entries = await fields();
+---
+<Layout title="گفت‌وگو با استادان" section="interviews"><section class="shell block"><p class="eyebrow">✦ ویژه‌نامهٔ ورودی‌ها</p><h1>گفت‌وگو با استادان</h1><p class="intro">هشت گفت‌وگو دربارهٔ گرایش‌ها و پژوهش‌های فیزیک. ویدئوها پس از انتشار در همین صفحه قرار می‌گیرند.</p><div class="interview-grid">{entries.map(({id,data}) => <Interview id={id} professor={data.professor} field={data.title} />)}</div></section></Layout>

@@ -1,0 +1,14 @@
+---
+import { fields, fa, url } from '../lib/site';
+import Icon from './Icon.astro';
+const entries = await fields();
+const { compact = false } = Astro.props;
+const icons = { orbit:'orbit', telescope:'telescope', layers:'layers', atom:'atom', prism:'triangle', binary:'binary', network:'network', dna:'dna' };
+---
+<ul class:list={['field-list', {compact}]}>
+  {entries.map(({id,data}) => <li><a class="field-card" href={url(`fields/${id}/`)}>
+    <div class="field-top"><Icon name={icons[data.icon]} /><span>{fa(String(data.order).padStart(2,'0'))}</span></div>
+    <h3>{data.title}</h3><p>{data.prompt}</p>
+    <span class="card-arrow"><Icon name="arrow-up-left" size={18} /></span>
+  </a></li>)}
+</ul>
