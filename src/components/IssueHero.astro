@@ -1,21 +1,23 @@
 ---
-import { url, pdf, issue } from '../lib/site';
+import { localUrl, pdf, issue, type Locale } from '../lib/site';
 import Icon from './Icon.astro';
-const { detail = false } = Astro.props;
+const { detail = false, locale = 'fa' } = Astro.props as { detail?: boolean; locale?: Locale };
+const en = locale === 'en';
+const date = en ? 'Autumn 2026 (1405 SH)' : issue;
 ---
 <section class="hero night">
   <div class="hero-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
   <div class="shell hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span>✦</span> پروندهٔ ویژه <span class="sep"></span> {issue}</p>
-      <h1>به جهان شگفت‌انگیز<br /> <em>فیزیک</em> خوش آمدید</h1>
-      <p class="hero-lede">ویژه‌نامهٔ ورودی‌های دانشکدهٔ فیزیک شریف؛ از نخستین پرسش‌های علمی تا آشنایی با گرایش‌ها، استادان و آزمایشگاه‌ها.</p>
-      <div class="actions"><a class="button solid" href={detail ? '#gradients' : url('issues/1405/')}>{detail ? 'خواندن ویژه‌نامه' : 'ورود به ویژه‌نامه'} <Icon name="arrow-left" size={19} /></a><a class="button outline" href={pdf} download><Icon name="download" size={18} /> دریافت نسخهٔ PDF</a></div>
-      <p class="hero-credit">به کوشش <strong>شباهنگ</strong> و <strong>تکانه</strong></p>
+      <p class="eyebrow"><span>✦</span> {en ? 'Special Issue' : 'پروندهٔ ویژه'} <span class="sep"></span> {date}</p>
+      <h1>{en ? <><span class="hero-line">Welcome to the</span>{' '}<span class="hero-line">wonderful world of <em>physics</em></span></> : <><span class="hero-line">به جهان شگفت‌انگیز</span>{' '}<span class="hero-line"><em>فیزیک</em> خوش آمدید</span></>}</h1>
+      <p class="hero-lede">{en ? 'A special issue for incoming students in the Department of Physics at Sharif University of Technology. Start with the questions that drew you to physics, then get to know the department’s research fields, faculty, and laboratories.' : 'ویژه‌نامهٔ ورودی‌های دانشکدهٔ فیزیک شریف؛ از نخستین پرسش‌های علمی تا آشنایی با گرایش‌ها، استادان و آزمایشگاه‌ها.'}</p>
+      <div class="actions"><a class="button solid" href={detail ? '#gradients' : localUrl(locale, 'issues/1405/')}>{en ? (detail ? 'Read the special issue' : 'Explore the special issue') : (detail ? 'خواندن ویژه‌نامه' : 'ورود به ویژه‌نامه')} <Icon name={en ? 'arrow-right' : 'arrow-left'} size={19} /></a><a class="button outline" href={pdf} download><Icon name="download" size={18} /> {en ? 'Download Persian PDF' : 'دریافت نسخهٔ PDF'}</a></div>
+      <p class="hero-credit">{en ? <>Published jointly by <strong>Shabahang</strong> and <strong>Tekaneh</strong></> : <>به کوشش <strong>شباهنگ</strong> و <strong>تکانه</strong></>}</p>
     </div>
     <figure class="cover-feature">
-      <div class="cover-wrap"><img src={url('media/cover.webp')} alt="جلد ویژه‌نامهٔ ورودی‌های جدید دانشکدهٔ فیزیک با تصویرسازی آسمان شب و ابزارهای نجومی" width="934" height="1258" fetchpriority="high" /></div>
-      <figcaption><span>جلد ویژه‌نامه</span><span>{issue}</span></figcaption>
+      <div class="cover-wrap"><img src={localUrl('fa', 'media/cover.webp')} alt={en ? 'Cover of the New Student Special Issue, illustrated with a night sky and astronomical instruments' : 'جلد ویژه‌نامهٔ ورودی‌های جدید دانشکدهٔ فیزیک با تصویرسازی آسمان شب و ابزارهای نجومی'} width="934" height="1258" fetchpriority="high" /></div>
+      <figcaption><span>{en ? 'Special issue cover' : 'جلد ویژه‌نامه'}</span><span>{date}</span></figcaption>
     </figure>
   </div>
 </section>

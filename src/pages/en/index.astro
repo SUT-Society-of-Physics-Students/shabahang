@@ -1,0 +1,19 @@
+﻿---
+import Layout from '../../layouts/Layout.astro';
+import IssueHero from '../../components/IssueHero.astro';
+import FieldList from '../../components/FieldList.astro';
+import Icon from '../../components/Icon.astro';
+import { localUrl } from '../../lib/site';
+---
+<Layout locale="en" section="home">
+  <IssueHero locale="en" />
+  <section class="shell block" id="gradients">
+    <p class="eyebrow">✦ A Guide to Getting Started in Physics</p>
+    <div class="section-head"><div><h2>Which Field of Physics Is Right for You?</h2><p>Eight fields, each with its own set of questions that physicists are working to answer.</p></div><a class="text-link" href={localUrl('en','fields/')}>All research fields <Icon name="arrow-right" size={18} /></a></div>
+    <FieldList locale="en" />
+  </section>
+  <section class="shell block promos" aria-label="Special issue sections">
+    <a href={localUrl('en','interviews/')}><Icon name="video" size={26} /><h2>Faculty Interviews</h2><p>Eight conversations about the research paths you can pursue in the department.</p><span>Browse interviews <Icon name="arrow-right" size={16} /></span></a>
+    <a href={localUrl('en','campus/')}><Icon name="flask-conical" size={26} /><h2>Get to Know the Department</h2><p>A look inside the Department of Physics, from its library to its laboratories.</p><span>Explore the department <Icon name="arrow-right" size={16} /></span></a>
+  </section>
+</Layout>

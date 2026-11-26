@@ -1,14 +1,14 @@
 ---
-import { fields, fa, url } from '../lib/site';
+import { fields, fa, localUrl, type Locale } from '../lib/site';
 import Icon from './Icon.astro';
-const entries = await fields();
-const { compact = false } = Astro.props;
+const { compact = false, locale = 'fa' } = Astro.props as { compact?: boolean; locale?: Locale };
+const entries = await fields(locale);
 const icons = { orbit:'orbit', telescope:'telescope', layers:'layers', atom:'atom', prism:'triangle', binary:'binary', network:'network', dna:'dna' };
 ---
 <ul class:list={['field-list', {compact}]}>
-  {entries.map(({id,data}) => <li><a class="field-card" href={url(`fields/${id}/`)}>
-    <div class="field-top"><Icon name={icons[data.icon]} /><span>{fa(String(data.order).padStart(2,'0'))}</span></div>
+  {entries.map(({id,data}) => <li><a class="field-card" href={localUrl(locale, `fields/${id}/`)}>
+    <div class="field-top"><Icon name={icons[data.icon]} /><span>{locale === 'en' ? String(data.order).padStart(2,'0') : fa(String(data.order).padStart(2,'0'))}</span></div>
     <h3>{data.title}</h3><p>{data.prompt}</p>
-    <span class="card-arrow"><Icon name="arrow-up-left" size={18} /></span>
+    <span class="card-arrow"><Icon name={locale === 'en' ? 'arrow-up-right' : 'arrow-up-left'} size={18} /></span>
   </a></li>)}
 </ul>

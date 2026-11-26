@@ -1,0 +1,16 @@
+---
+title: "Biophysics"
+prompt: "How does physics help us understand the mechanisms of living systems?"
+description: "The physics of living systems, from protein folding to the behavior of cells and neural networks."
+professor: "Dr. Seyed Nader Seyed Reihani"
+order: 8
+icon: "dna"
+---
+
+Biophysics is one of the most dynamic and interdisciplinary branches of physics. It uses the concepts, laws, and tools of physics to understand how living systems work, from molecules and biological membranes to cells, neural networks, and whole organisms. Researchers in the field seek to explain life at the physical level. How can a roughly two-meter strand of DNA fit inside a nucleus only a few micrometers across without getting tangled, while still allowing a particular gene to be read at any given moment? How does a chain of amino acids spontaneously fold into a unique three-dimensional shape? How do molecular motors operate efficiently in a viscous, chaotic environment? And how are signals and energy transmitted in cells and biological networks? Many of these structures, from DNA and proteins to cytoskeletal filaments, exhibit distinctive mechanical and polymer properties that call for careful quantitative analysis.
+
+Theoretical modeling, computational methods, and data analysis are central to this field, alongside precision experiments and new technologies. Students apply the fundamentals of thermodynamics, statistical mechanics, stochastic processes, complex systems theory, electromagnetism, quantum mechanics, and computational physics to biological phenomena. The field draws on a diverse set of tools: computer simulations and statistical models of protein motion and biopolymer dynamics; analysis of RNA data and active biological pathways; predictions of how cells behave in response to drugs or environmental conditions; and experiments involving lasers, optical tweezers, holography, crystallography, microscopy, and precision measurement techniques. This combination makes it possible both to move and observe molecules in the laboratory and to use simulations to investigate the hidden mechanisms of biological processes at different spatial and temporal scales.
+
+Biophysics has strong ties to other branches of physics and to other disciplines, from statistical physics and soft condensed matter to computational physics, neuroscience, molecular and cell biology, and medical technologies. Because of their interdisciplinary nature, many questions in biophysics call for dialogue and collaboration among physicists, biologists, and computational researchers. Students entering the field sharpen their analytical and physical modeling skills and learn to formulate and investigate the intricate workings of cells and molecules in precise, quantitative terms.
+
+Faculty members working in this field and related areas at the Department of Physics pursue a variety of topics. Dr. Seyed Reihani focuses on biological physics, optical scissors, and spectroscopy. Dr. Ejtehadi works on the physics of biological systems, soft condensed matter, complex systems, and computational physics. To learn more about this field and what its researchers do, watch our interview with Dr. Seyed Reihani.

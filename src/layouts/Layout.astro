@@ -1,38 +1,51 @@
 ---
 import '@fontsource-variable/vazirmatn';
-import '@fontsource/noto-naskh-arabic/arabic-700.css';
+import '@fontsource-variable/space-grotesk';
 import '../styles/yekan-bakh.css';
 import '../styles/site.css';
-import { url } from '../lib/site';
-const { title, description = 'نشریهٔ دانشجویی فیزیک؛ از ویژه‌نامهٔ ورودی‌ها و گرایش‌های فیزیک تا گفت‌وگو با استادان.', section } = Astro.props;
-const nav = [['خانه','', 'home'],['شماره‌ها','issues/','issues'],['گرایش‌ها','fields/','fields'],['گفت‌وگوها','interviews/','interviews'],['دربارهٔ نشریه','about/','about']];
+import { localUrl, url, type Locale } from '../lib/site';
+interface Props { title?: string; description?: string; section?: string; locale?: Locale; page?: string }
+const { title, section, locale = 'fa' } = Astro.props;
+const en = locale === 'en';
+const brand = en ? 'Shabahang' : 'شباهنگ';
+const description = Astro.props.description ?? (en ? 'A student physics magazine featuring the New Student Special Issue, guides to physics research fields, and interviews with faculty.' : 'نشریهٔ دانشجویی فیزیک؛ از ویژه‌نامهٔ ورودی‌ها و گرایش‌های فیزیک تا گفت‌وگو با استادان.');
+const base = url();
+const relative = Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : '';
+const page = Astro.props.page ?? relative.replace(/^en(?:\/|$)/, '');
+const switchPath = page.startsWith('404') ? '' : page;
+const nav = [['خانه','Home','', 'home'],['شماره‌ها','Issues','issues/','issues'],['گرایش‌ها','Research Fields','fields/','fields'],['گفت‌وگوها','Interviews','interviews/','interviews'],['دربارهٔ نشریه','About','about/','about']];
 ---
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="paper">
+<html lang={locale} dir={en ? 'ltr' : 'rtl'} data-theme="paper">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="theme-color" content="#101d2a" />
   <link rel="icon" type="image/png" href={url('media/logo.png')} />
-  <title>{title ? `${title} | شباهنگ` : 'شباهنگ | نشریهٔ دانشجویی فیزیک'}</title>
+  {!page.startsWith('404') && (['fa', 'en'] as const).map(lang => <link rel="alternate" hreflang={lang} href={Astro.site ? new URL(localUrl(lang, page), Astro.site) : localUrl(lang, page)} />)}
+  <title>{title ? `${title} | ${brand}` : en ? 'Shabahang | Student Physics Magazine' : 'شباهنگ | نشریهٔ دانشجویی فیزیک'}</title>
 </head>
 <body>
-  <a class="skip" href="#main">رفتن به محتوا</a>
+  <a class="skip" href="#main">{en ? 'Skip to content' : 'رفتن به محتوا'}</a>
   <div class="reading-progress" aria-hidden="true" hidden></div>
   <header class="mast night">
+    <div class="mast-surface">
     <div class="shell mast-row">
-      <a class="wordmark" href={url()} aria-label="شباهنگ، خانه"><img src={url('media/logo.png')} alt="شباهنگ" /><span>نشریهٔ دانشجویی فیزیک</span></a>
-      <nav aria-label="منوی اصلی">
-        {nav.map(([label, path, key]) => <a href={url(path)} aria-current={key===section ? 'page' : undefined}>{label}</a>)}
+      <a class="wordmark" href={localUrl(locale)} aria-label={en ? 'Shabahang home' : 'شباهنگ، خانه'}><img src={url('media/logo.png')} alt={brand} width="191" height="142" /><span>{en ? 'Student Physics Magazine' : 'نشریهٔ دانشجویی فیزیک'}</span></a>
+      <nav aria-label={en ? 'Main navigation' : 'منوی اصلی'}>
+        {nav.map(([fa, english, path, key]) => <a href={localUrl(locale, path)} aria-current={key===section ? 'page' : undefined}>{en ? english : fa}</a>)}
+        <a class="language-switch" href={localUrl(en ? 'fa' : 'en', switchPath)} lang={en ? 'fa' : 'en'} hreflang={en ? 'fa' : 'en'} dir={en ? 'rtl' : 'ltr'}>{en ? 'فارسی' : 'English'}</a>
+        <span class="nav-indicator" aria-hidden="true" hidden></span>
       </nav>
+    </div>
     </div>
   </header>
   <main id="main"><slot /></main>
   <footer class="footer night">
     <div class="shell footer-row">
-      <div><a href={url()} class="footer-name">شباهنگ</a><p>نشریهٔ دانشجویی دانشکدهٔ فیزیک دانشگاه صنعتی شریف</p></div>
-      <nav aria-label="پاورقی"><a href={url('issues/')}>آرشیو شماره‌ها</a><a href={url('about/')}>درباره و همکاری</a></nav>
+      <div><a href={localUrl(locale)} class="footer-name">{brand}</a><p>{en ? 'A student magazine from the Department of Physics at Sharif University of Technology' : 'نشریهٔ دانشجویی دانشکدهٔ فیزیک دانشگاه صنعتی شریف'}</p></div>
+      <nav aria-label={en ? 'Footer navigation' : 'پاورقی'}><a href={localUrl(locale, 'issues/')}>{en ? 'Issue archive' : 'آرشیو شماره‌ها'}</a><a href={localUrl(locale, 'about/')}>{en ? 'About and contribute' : 'درباره و همکاری'}</a></nav>
     </div>
   </footer>
   <script>

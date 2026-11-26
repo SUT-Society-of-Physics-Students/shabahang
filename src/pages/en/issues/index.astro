@@ -1,0 +1,8 @@
+﻿---
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import { url, localUrl, pdf } from '../../../lib/site';
+---
+<Layout locale="en" title="Issue Archive" section="issues">
+  <section class="shell block"><p class="eyebrow">✦ Shabahang Archive</p><h1>Issues</h1><div class="archive-entry"><img src={url('media/cover.webp')} width="934" height="1258" alt="Cover of the New Student Special Issue" /><div><p class="eyebrow">Autumn 2026 (1405 SH) · Shabahang and Tekaneh</p><h2>New Student Special Issue</h2><p>A guide to the Department of Physics, its research fields, and the work physicists do at Sharif University of Technology.</p><div class="actions"><a class="button solid" href={localUrl('en','issues/1405/')}>Explore the special issue <Icon name="arrow-right" size={18} /></a><a class="button outline" href={pdf} download>Download Persian PDF</a></div></div></div></section>
+</Layout>

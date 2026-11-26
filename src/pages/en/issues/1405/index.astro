@@ -1,0 +1,11 @@
+﻿---
+import Layout from '../../../../layouts/Layout.astro';
+import IssueHero from '../../../../components/IssueHero.astro';
+import FieldList from '../../../../components/FieldList.astro';
+import { localUrl } from '../../../../lib/site';
+---
+<Layout locale="en" title="New Student Special Issue · Autumn 2026" section="issues">
+  <IssueHero locale="en" detail />
+  <section class="shell block" id="gradients"><p class="eyebrow">✦ New Student Special Issue</p><div class="section-head"><div><h2>Which Field of Physics Is Right for You?</h2><p>From subatomic particles to the universe on its largest scales.</p></div></div><FieldList locale="en" /></section>
+  <section class="shell block promos" aria-label="Special issue sections"><a href={localUrl('en','interviews/')}><h2>Faculty Interviews</h2><p>Hear directly from faculty about their fields of research.</p><span>Browse interviews →</span></a><a href={localUrl('en','campus/')}><h2>Get to Know the Department</h2><p>A look inside the Department of Physics laboratories.</p><span>Explore the laboratories →</span></a></section>
+</Layout>

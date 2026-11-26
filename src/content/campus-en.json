@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Physics Labs 3 and 4",
+    "description": "From waves and fluid mechanics to the experiments that laid the empirical foundations of modern physics.",
+    "body": [
+      "In Physics Lab 3, you explore sound, waves, and fluid mechanics through hands-on experiments. You’ll measure surface tension and the speed of light, investigate the Doppler effect, and study coupled pendulums.",
+      "Physics Lab 4 covers landmark experiments in modern physics, from blackbody radiation and the photoelectric effect to electron diffraction and measuring the Rydberg constant. If your schedule allows, the special issue recommends taking each lab alongside its corresponding theory course or immediately after it."
+    ],
+    "image": "media/campus-1.webp",
+    "imageAlt": "Yellow and violet light in the setup for measuring the Rydberg constant. Photo by Parham Sadidi.",
+    "imageWidth": 1200,
+    "imageHeight": 900
+  },
+  {
+    "title": "Optics Lab",
+    "description": "Here, interference and diffraction aren’t just concepts on paper: you can see them on a screen.",
+    "body": [
+      "This teaching lab lets you explore the principles of optics firsthand. In the single-slit Fraunhofer diffraction experiment, for example, you observe the pattern on a screen and see how it relates to the Fourier transform you studied in class.",
+      "In an interview for the special issue, Dr. Seyed Mohammad Mahdavi emphasizes skills that go beyond understanding optical phenomena: operating equipment correctly, taking measurements, plotting data, and accounting for measurement errors when analyzing results."
+    ],
+    "image": "media/campus-2.webp",
+    "imageAlt": "Concentric yellow interference rings in the Optics Lab",
+    "imageWidth": 617,
+    "imageHeight": 869
+  },
+  {
+    "title": "A Closer Look: The Fabry–Pérot Interferometer",
+    "description": "How can concentric rings of light help you measure a difference in wavelength?",
+    "body": [
+      "In the Optics Lab, light passing through a Fabry–Pérot etalon produces concentric interference rings. The interferometer’s resolving power lets students distinguish closely spaced spectral lines.",
+      "The special issue uses two sodium spectral lines as an example. They appear as two distinct rings; measuring the spacing between them gives a wavelength difference of about 0.6 nanometers."
+    ],
+    "image": "media/campus-3.webp",
+    "imageAlt": "Concentric blue and green interference rings in the Optics Lab",
+    "imageWidth": 591,
+    "imageHeight": 797
+  },
+  {
+    "title": "Laser Research Lab",
+    "description": "A place to work with laser systems and design experiments for student projects and research.",
+    "body": [
+      "The department’s Laser Research Lab has several models of Nd:YAG lasers and a medical CO₂ laser. Students use this equipment to learn about different types of lasers, the properties of their beams, and their scientific and industrial applications.",
+      "Working in the lab goes beyond operating the equipment. Students can design experiments, analyze results, and carry out research projects. Dr. Rasoul Sedighi’s work in the lab spans laser physics, laser–matter interactions, optics, and plasma physics."
+    ],
+    "image": "media/campus-4.webp",
+    "imageAlt": "Equipment mounted on a bench in the Laser Research Lab",
+    "imageWidth": 1012,
+    "imageHeight": 825
+  },
+  {
+    "title": "Astronomy Lab",
+    "description": "From using telescopes and astronomical cameras to calibrating images and analyzing observational data.",
+    "body": [
+      "The Department of Physics established its Astronomy Lab in the Iranian year 1401 (2022–23), thanks to the efforts of Dr. Reza Rezaei. In the two-credit Astronomy Lab course, students learn to use a telescope and an astronomical camera, study detector characteristics, calibrate images, and fit models to observational data.",
+      "Projects outside the course include observing open star clusters and collecting data on them, building an astronomical camera with a Raspberry Pi, and setting up the lab’s 12-inch telescope. The photo here is from the lunar eclipse event on September 7, 2025 (16 Shahrivar 1404)."
+    ],
+    "image": "media/campus-5.webp",
+    "imageAlt": "Telescopes set up outdoors and an image of the eclipsed Moon on a wall at the September 7, 2025 event",
+    "imageWidth": 1200,
+    "imageHeight": 900
+  }
+]
