@@ -1,4 +1,4 @@
-const scriptURL = 'https://script.google.com/macros/s/AKfycbyC77XhDPwcTenkJsB6c6sY4zO0ffps_V7zYtXDnm-95AjW8d2xiIiWTlX2ZHJsyQWGlw/exec';
+const scriptURL = 'https://script.google.com/macros/s/AKfycbzNBRH2s5FnfXR9iIWaIo4arABmBMw0_K45VzCe7mDliOut7FIJ7w8Fm_GaLBj64cV0Mw/exec';
 
 document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
   const status = form.parentElement?.querySelector<HTMLElement>('[data-newsletter-status]');
