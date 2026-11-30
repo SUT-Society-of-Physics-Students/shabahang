@@ -43,13 +43,41 @@ const nav = [['خانه','Home','', 'home'],['شماره‌ها','Issues','issue
   </header>
   <main id="main"><slot /></main>
   <footer class="footer night">
-    <div class="shell footer-row">
-      <div><a href={localUrl(locale)} class="footer-name">{brand}</a><p>{en ? 'A student magazine from the Department of Physics at Sharif University of Technology' : 'نشریهٔ دانشجویی دانشکدهٔ فیزیک دانشگاه صنعتی شریف'}</p></div>
-      <nav aria-label={en ? 'Footer navigation' : 'پاورقی'}><a href={localUrl(locale, 'issues/')}>{en ? 'Issue archive' : 'آرشیو شماره‌ها'}</a><a href={localUrl(locale, 'about/')}>{en ? 'About and contribute' : 'درباره و همکاری'}</a></nav>
+    <div class="shell footer-grid">
+      <section class="footer-brand" aria-label={en ? 'About Shabahang' : 'دربارهٔ شباهنگ'}>
+        <a href={localUrl(locale)} class="footer-name">{brand}<span class="footer-star" aria-hidden="true"> ✦</span></a>
+        <p>{en ? 'A student physics magazine at Sharif University of Technology, exploring ideas, research and the people behind them.' : 'نشریهٔ دانشجویی فیزیک دانشگاه صنعتی شریف؛ روایتگر ایده‌ها، پژوهش‌ها و آدم‌های پشت آن‌ها.'}</p>
+      </section>
+      <nav class="footer-links" aria-label={en ? 'Explore Shabahang' : 'دسترسی سریع'}>
+        <h2>{en ? 'Explore' : 'دسترسی سریع'}</h2>
+        <a href={localUrl(locale, 'issues/')}>{en ? 'Issues' : 'شماره‌ها'}</a>
+        <a href={localUrl(locale, 'fields/')}>{en ? 'Research fields' : 'گرایش‌های فیزیک'}</a>
+        <a href={localUrl(locale, 'interviews/')}>{en ? 'Interviews' : 'گفت‌وگوها'}</a>
+        <a href={localUrl(locale, 'about/')}>{en ? 'About & contribute' : 'درباره و همکاری'}</a>
+      </nav>
+      <nav class="footer-social" aria-label={en ? 'Social media' : 'شبکه‌های اجتماعی'}>
+        <h2>{en ? 'Follow us' : 'شباهنگ در شبکه‌های اجتماعی'}</h2>
+        <a href="https://www.instagram.com/shabahangsut/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/company/shabahang-magazine-sut/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://t.me/shabahang_sut" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram <span aria-hidden="true">↗</span></a>
+      </nav>
+      <section class="footer-newsletter" aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title">{en ? 'Newsletter' : 'خبرنامهٔ شباهنگ'}</h2>
+        <p>{en ? 'Get occasional updates when new issues and stories are published.' : 'با انتشار شماره‌ها و مطالب تازه، گاهی از شباهنگ باخبر شو.'}</p>
+        <form class="newsletter-form" data-newsletter-form>
+          <label class="visually-hidden" for="newsletter-email">{en ? 'Email address' : 'نشانی ایمیل'}</label>
+          <input id="newsletter-email" type="email" name="Email" placeholder={en ? 'Your email address' : 'ایمیل خود را وارد کنید'} autocomplete="email" required />
+          <button type="submit">{en ? 'Subscribe' : 'عضویت'}</button>
+        </form>
+        <p class="newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
+        <small>{en ? 'By subscribing, you agree to receive occasional magazine updates.' : 'با عضویت، با دریافت خبرهای گاه‌به‌گاه نشریه موافقید.'}</small>
+      </section>
     </div>
+    <div class="shell footer-bottom"><span>{en ? `© ${new Date().getFullYear()} Shabahang · Sharif University of Technology` : `© ${new Date().getFullYear()} شباهنگ · دانشگاه صنعتی شریف`}</span><a href={localUrl(locale, 'about/')}>{en ? 'Learn more about the magazine' : 'بیشتر دربارهٔ نشریه'}</a></div>
   </footer>
   <script>
     import '../lib/site-motion';
+    import '../lib/newsletter';
   </script>
 </body>
 </html>
