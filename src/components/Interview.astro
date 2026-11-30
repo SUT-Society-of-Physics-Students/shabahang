@@ -28,6 +28,7 @@ const embedUrl = hash && `https://www.aparat.com/video/video/embed/videohash/${h
     <p><strong>{en ? 'In this interview' : 'در این گفت‌وگو می‌شنوید'}</strong></p>
     <ul>{copy.topics.map(topic => <li>{topic}</li>)}</ul>
     <p>{copy.closing}</p>
+    {copy.hashtags && <p class="episode-hashtags" lang="{en ? 'en' : 'fa'}" dir="ltr">{copy.hashtags.join(' ')}</p>}
   </details>}
 </section>
 <style>
@@ -37,4 +38,5 @@ const embedUrl = hash && `https://www.aparat.com/video/video/embed/videohash/${h
   summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
   ul{margin-block:8px;padding-inline-start:24px}
   li+li{margin-block-start:6px}
+  .episode-hashtags{margin-block-start:14px;color:var(--muted);font-size:.86rem;line-height:1.9;overflow-wrap:anywhere}
 </style>
