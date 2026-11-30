@@ -1,0 +1,9 @@
+﻿---
+import InterviewPage from '../../../components/InterviewPage.astro';
+import { interviews } from '../../../data/interviews';
+export function getStaticPaths() {
+  return interviews.map(episode => ({ params: { slug: episode.id }, props: { episode } }));
+}
+const { episode } = Astro.props;
+---
+<InterviewPage episode={episode} locale="en" />

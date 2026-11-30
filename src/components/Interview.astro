@@ -1,14 +1,40 @@
 ---
-import { interviews } from '../data/interviews';
+import { getInterviewNotes, type InterviewEpisode } from '../data/interviews';
 import Icon from './Icon.astro';
-interface Props { id: string; professor: string; field: string; locale?: 'en' | 'fa' }
-const { id, professor, field, locale = 'fa' } = Astro.props;
+import { localUrl } from '../lib/site';
+interface Props { episode: InterviewEpisode; labels?: string[]; locale?: 'en' | 'fa'; standalone?: boolean }
+const { episode, labels = [], locale = 'fa', standalone = false } = Astro.props;
 const en = locale === 'en';
+const professor = episode.professor[locale];
 const heading = en ? `Interview with ${professor}` : `گفت‌وگو با ${professor}`;
-const video = interviews[id];
+const copy = getInterviewNotes(episode.id, locale);
+const hash = episode.aparatId;
+const embedUrl = hash && `https://www.aparat.com/video/video/embed/videohash/${hash}/vt/frame?titleShow=true&recom=self`;
 ---
-<section class="interview" id={id}>
-  <div class="field-top"><Icon name="video" /><span class="status">{video ? (en ? 'Available now' : 'آمادهٔ تماشا') : (en ? 'Coming soon' : 'به‌زودی')}</span></div>
-  <h2>{heading}</h2><p>{field}</p>
-  {video ? <><iframe class="player" src={video.embedUrl} title={heading} loading="lazy" allowfullscreen></iframe><a class="text-link" href={video.watchUrl}>{en ? 'Watch on Aparat' : 'تماشا در آپارات'} <Icon name={en ? 'arrow-up-right' : 'arrow-up-left'} size={16} /></a></> : <p class="muted">{en ? 'The video will be available here once it is published on Aparat.' : 'ویدئو پس از انتشار در آپارات از همین بخش قابل تماشا خواهد بود.'}</p>}
+<section class="interview" id={episode.id}>
+  <div class="field-top"><Icon name="video" /><span class="status">{hash ? (en ? 'Available now' : 'آمادهٔ تماشا') : (en ? 'Coming soon' : 'به‌زودی')}</span></div>
+  {!standalone && <h2><a href={localUrl(locale, `interviews/${episode.id}/`)}>{heading}</a></h2>}
+  {labels.length > 0 && <p>{labels.join(en ? ' · ' : '، ')}</p>}
+  {embedUrl ? <>
+    <iframe class="player" src={embedUrl} title={heading} loading="lazy" allowfullscreen></iframe>
+    <a class="text-link" href={`https://www.aparat.com/v/${hash}`}>{en ? 'Watch on Aparat' : 'تماشا در آپارات'} <Icon name={en ? 'arrow-up-right' : 'arrow-up-left'} size={16} /></a>
+  </> : <>
+    {standalone && <div class="player-placeholder"><Icon name="video" size={36} /><strong>{en ? 'Video coming soon' : 'ویدئو به‌زودی منتشر می‌شود'}</strong></div>}
+    <p class="muted">{en ? 'The video will be available here once it is published on Aparat.' : 'ویدئو پس از انتشار در آپارات از همین بخش قابل تماشا خواهد بود.'}</p>
+  </>}
+  {copy && <details class="episode-notes">
+    <summary>{en ? 'About this episode' : 'دربارهٔ این گفت‌وگو'}</summary>
+    <p>{copy.intro}</p>
+    <p><strong>{en ? 'In this interview' : 'در این گفت‌وگو می‌شنوید'}</strong></p>
+    <ul>{copy.topics.map(topic => <li>{topic}</li>)}</ul>
+    <p>{copy.closing}</p>
+  </details>}
 </section>
+<style>
+  .player-placeholder{display:grid;place-content:center;justify-items:center;gap:12px;aspect-ratio:16/9;margin-block:16px 8px;background:var(--night);color:var(--gold);text-align:center;padding:12px}
+  .episode-notes{margin-block-start:14px;border-block-start:1px solid var(--rule)}
+  summary{cursor:pointer;min-block-size:44px;align-content:center;color:var(--bronze);font-weight:700}
+  summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  ul{margin-block:8px;padding-inline-start:24px}
+  li+li{margin-block-start:6px}
+</style>

@@ -1,0 +1,16 @@
+---
+import { fields, type Locale } from '../lib/site';
+import { interviews } from '../data/interviews';
+import Interview from './Interview.astro';
+const { locale = 'fa' } = Astro.props as { locale?: Locale };
+const en = locale === 'en';
+const labels = new Map((await fields(locale)).map(entry => [entry.id, entry.data.title]));
+---
+<section class="shell block">
+  <p class="eyebrow">✦ {en ? 'New Student Special Issue' : 'ویژه‌نامهٔ ورودی‌ها'}</p>
+  <h1>{en ? 'Faculty Interviews' : 'گفت‌وگو با استادان'}</h1>
+  <p class="intro">{en ? 'Conversations about research in physics and how to get started. Published episodes can be watched on this page.' : 'گفت‌وگوهایی دربارهٔ پژوهش در فیزیک و مسیر ورود به گرایش‌ها. ویدئوهای منتشرشده را می‌توانید در همین صفحه تماشا کنید.'}</p>
+  <div class="interview-grid">
+    {interviews.map(episode => <Interview episode={episode} locale={locale} labels={episode.fields.flatMap(id => labels.get(id) ?? [])} />)}
+  </div>
+</section>

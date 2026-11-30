@@ -1,7 +1,5 @@
-﻿---
-import Layout from '../../../layouts/Layout.astro';
-import Interview from '../../../components/Interview.astro';
-import { fields } from '../../../lib/site';
-const entries = await fields('en');
 ---
-<Layout locale="en" title="Faculty Interviews" section="interviews"><section class="shell block"><p class="eyebrow">✦ New Student Special Issue</p><h1>Faculty Interviews</h1><p class="intro">Eight conversations about research fields and the work physicists do. Videos will be added to this page as they are published.</p><div class="interview-grid">{entries.map(({id,data}) => <Interview locale="en" id={id} professor={data.professor} field={data.title} />)}</div></section></Layout>
+import Layout from '../../../layouts/Layout.astro';
+import InterviewSeries from '../../../components/InterviewSeries.astro';
+---
+<Layout locale="en" title="Faculty Interviews" section="interviews"><InterviewSeries locale="en" /></Layout>

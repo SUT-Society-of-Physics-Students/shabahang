@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Interview from './Interview.astro';
+import { fields, localUrl, type Locale } from '../lib/site';
+import { type InterviewEpisode } from '../data/interviews';
+interface Props { episode: InterviewEpisode; locale?: Locale }
+const { episode, locale = 'fa' } = Astro.props;
+const en = locale === 'en';
+const entries = (await fields(locale)).filter(entry => episode.fields.includes(entry.id));
+const title = en ? `Interview with ${episode.professor.en}` : `گفت‌وگو با ${episode.professor.fa}`;
+---
+<Layout title={title} section="interviews" locale={locale}>
+  <article class="reading block">
+    <a class="text-link" href={localUrl(locale, 'interviews/')}>{en ? '← All interviews' : '→ همهٔ گفت‌وگوها'}</a>
+    <header class="article-head"><p class="eyebrow">✦ {en ? 'New Student Special Issue' : 'ویژه‌نامهٔ ورودی‌ها'}</p><h1>{title}</h1></header>
+    <Interview episode={episode} labels={entries.map(entry => entry.data.title)} locale={locale} standalone />
+    <nav aria-label={en ? 'Related articles' : 'مقاله‌های مرتبط'}>
+      {entries.map(entry => <p><a class="text-link" href={localUrl(locale, `fields/${entry.id}/`)}>{entry.data.title} {en ? '→' : '←'}</a></p>)}
+    </nav>
+  </article>
+</Layout>
