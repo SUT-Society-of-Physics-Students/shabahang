@@ -76,6 +76,30 @@ export const notes: Record<string, { fa: Copy; en: Copy }> = {
       hashtags: ['#SharifPhysics', '#QuantumInformation', '#QuantumComputing', '#SharifUniversity', '#Qubits', '#ChoosingAPhysicsMajor', '#IncomingStudents'],
     },
   },
+  moghimi: {
+    fa: {
+      intro: 'اگر نتوانیم یک دسته پرنده را با معادلهٔ حرکت تک‌تک پرنده‌ها توضیح دهیم، چطور می‌توانیم رفتار کل دسته را پیش‌بینی کنیم؟ مدل‌های آماری چگونه از قواعد سادهٔ محلی، الگوهای جمعی می‌سازند و چرا در بعضی سیستم‌ها حساسیت به شرایط اولیه، پیش‌بینی بلندمدت را عملاً ناممکن می‌کند؟ استاد سامان مقیمی عراقی، عضو هیئت علمی دانشکدهٔ فیزیک دانشگاه صنعتی شریف، از همین پرسش‌ها می‌گوید؛ از مکانیک آماری و مدل‌سازی حرکت گروهی پرندگان تا آشوب و آزمایشگاه آکوستیک.',
+      topics: ['از ترمودینامیک تا سیستم‌های پیچیده: ابزارهای مکانیک آماری چگونه به تحلیل سیستم‌های دور از تعادل می‌رسند که اجزایشان پیوسته با هم برهم‌کنش دارند؟', 'مدل‌سازی حرکت گروهی: از قواعد سادهٔ هم‌سویی در مدل‌های حرکت دسته‌جمعی پرندگان تا مقایسهٔ پیش‌بینی مدل با داده‌های واقعی.', 'آشوب و دینامیک غیرخطی: حساسیت به شرایط اولیه، جاذب‌ها و معنای متفاوت پیش‌بینی‌پذیری در این سیستم‌ها.', 'آزمایشگاه آکوستیک: چه چیزهایی در آن اندازه‌گیری می‌شود و دانشجوی کارشناسی چگونه می‌تواند وارد کار آزمایشگاهی این حوزه شود؟', 'نقشهٔ راه درسی در شریف: از ترمودینامیک و مکانیک آماری ۱ و ۲ تا علم شبکه، علوم اعصاب، فیزیک سیستم‌های پیچیده، دینامیک غیرخطی و آشوب، و فیزیک اقتصاد.'],
+      closing: 'اگر از کشف الگوهایی لذت می‌برید که هیچ‌کس مستقیماً ننوشته است—از پرواز دستهٔ پرندگان تا نوسان بازار—این گفت‌وگو مسیر ورود به این حوزه را نشان می‌دهد.',
+    },
+    en: {
+      intro: 'If we cannot explain a flock of birds by writing an equation for every bird, how can we predict the behavior of the flock as a whole? How do statistical models turn simple local rules into collective patterns, and why does sensitivity to initial conditions make long-term prediction practically impossible in some systems? Professor Saman Moghimi Araghi, a faculty member in the Department of Physics at Sharif University of Technology, explores these questions—from statistical mechanics and modeling collective bird motion to chaos and the acoustics laboratory.',
+      topics: ['From thermodynamics to complex systems: how do the tools of statistical mechanics help analyze systems far from equilibrium whose components continually interact?', 'Modeling collective motion: from simple alignment rules in flocking models to comparing model predictions with real-world data.', 'Chaos and nonlinear dynamics: sensitivity to initial conditions, attractors, and why predictability takes on a different meaning in these systems.', 'The acoustics laboratory: what is measured there, and how can an undergraduate get involved in experimental work in this area?', 'A course roadmap at Sharif: from thermodynamics and Statistical Mechanics I and II to network science, neuroscience, complex-systems physics, nonlinear dynamics and chaos, and econophysics.'],
+      closing: 'If you enjoy discovering patterns that no one explicitly wrote—from a flock of birds in flight to the fluctuations of a market—this conversation offers a path into the field.',
+    },
+  },
+  sedighi: {
+    fa: {
+      intro: 'اگر نور را آن‌قدر منظم و همدوس کنیم که در پرتو باریکی جمع شود، با آن چه کارهایی می‌توان کرد که با نور معمولی ممکن نیست؟ لیزر چگونه ساخته می‌شود، چرا ساختنش دشوار است و چرا بعضی از این دشواری‌ها پس از دهه‌ها هنوز پابرجا هستند؟ دکتر رسول صدیقی، عضو هیئت علمی دانشکدهٔ فیزیک دانشگاه صنعتی شریف، از انواع لیزرها و اصول ساخت آن‌ها تا آزمایشگاه لیزر دانشکده و لیزرهایی که در آن کار می‌کنند می‌گوید.',
+      topics: ['انواع لیزرها و ساخت آن‌ها: از لیزرهای گازی و جامد تا نیمه‌رسانا و فیبری؛ محیط فعال، دمش، تشدیدگر و آینه‌ها چه نقشی دارند و ساخت لیزر با چه چالش‌هایی همراه است؟', 'آزمایشگاه لیزر دانشکده: چه لیزرهایی در آنجا وجود دارند، با آن‌ها چه چیزهایی اندازه‌گیری می‌شود و دانشجوی کارشناسی چطور می‌تواند وارد کار آزمایشگاهی این حوزه شود؟', 'نقشهٔ راه درسی در شریف: از الکترومغناطیس ۱ و ۲ و فیزیک اپتیک تا اپتیک فوریه، فیزیک لیزر، کاربردهای لیزر، لیزر پیشرفتهٔ ۱ و آزمایشگاه‌های اپتیک و لیزر.'],
+      closing: 'اگر از دیدن چیزی که خودتان ساخته‌اید و کار می‌کند لذت می‌برید—از یک تداخل‌سنج ساده تا تشدیدگری که سرانجام پرتو می‌دهد—این گفت‌وگو مسیر ورود به این حوزه را نشان می‌دهد.',
+    },
+    en: {
+      intro: 'What becomes possible when light is made so orderly and coherent that it is concentrated into a narrow beam? How are lasers built, why is building them challenging, and why do some of those challenges remain unresolved decades later? Dr. Rasoul Sedighi, a faculty member in the Department of Physics at Sharif University of Technology, discusses laser types and construction principles, as well as the department’s laser laboratory and the lasers currently operating there.',
+      topics: ['Laser types and how they are built: from gas and solid-state lasers to semiconductor and fiber lasers. What roles do the gain medium, pumping, resonator, and mirrors play, and what makes laser construction challenging?', 'The department’s laser laboratory: which lasers are available, what can be measured with them, and how can undergraduates get involved in experimental work?', 'A course roadmap at Sharif: from Electromagnetism I and II and Optical Physics to Fourier Optics, Laser Physics, Laser Applications, Advanced Laser Physics I, and optics and laser laboratories.'],
+      closing: 'If you enjoy seeing something you built finally work—from a simple interferometer to a resonator that at last emits a beam—this conversation offers a path into the field.',
+    },
+  },
   khademi: {
     fa: {
       intro: 'تراشه‌های موبایل چگونه کار می‌کنند؟ رایانه‌های کوانتومی چگونه ساخته می‌شوند و چرا روی هم گذاشتن مواد دوبعدی می‌تواند خواص تازه‌ای ایجاد کند؟ دکتر علی خادمی، استادیار دانشکدهٔ فیزیک دانشگاه صنعتی شریف و سرپرست آزمایشگاه افزاره‌های کوانتومی، فیزیک مادهٔ چگال و پیوند آن با فناوری و زندگی روزمره را برای دانشجویان کارشناسی و ورودی‌های ۱۴۰۵ توضیح می‌دهد.',
